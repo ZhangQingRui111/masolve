@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>公式核对表 · MaSolve</title>
+<style>
+  :root { --line:#d0d7de; --ink:#1f2328; --muted:#656d76; --warn:#9a6700; --ok:#1a7f37; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;
+    color: var(--ink); max-width: 1000px; margin: 32px auto; padding: 0 24px 60px;
+    line-height: 1.65; font-size: 15px;
+  }
+  h1 { font-size: 26px; margin: 0 0 6px; }
+  h2 { font-size: 19px; margin: 34px 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--line); }
+  .sub { color: var(--muted); margin: 0 0 22px; }
+  .box { background:#f6f8fa; border-left:4px solid #0969da; padding:12px 16px; border-radius:4px; margin:18px 0; }
+  .warn { background:#fff8c5; border-left:4px solid var(--warn); padding:12px 16px; border-radius:4px; margin:14px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0 4px; font-size: 14px; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f6f8fa; font-weight: 600; white-space: nowrap; }
+  tbody tr:nth-child(even) { background: #fcfcfd; }
+  code { font-family: Consolas,"Courier New",monospace; background:#eef1f4; padding:1px 5px; border-radius:3px; font-size:13px; }
+  .f { font-family: Consolas,"Courier New",monospace; font-size:13.5px; }
+  .no { white-space: nowrap; color: var(--muted); font-family: Consolas,monospace; }
+  .box-ans { color:#aaa; }
+  .tick { font-family: "Segoe UI Symbol",sans-serif; font-size:15px; letter-spacing:2px; }
+  .blank { min-width: 150px; }
+  ol, ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  .foot { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+  @media print {
+    body { margin: 0; max-width: none; font-size: 12px; }
+    h2 { page-break-after: avoid; }
+    table { page-break-inside: auto; }
+    tr { page-break-inside: avoid; }
+    .box, .warn { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<h1>公式核对表</h1>
+<p class="sub">MaSolve · 工程力学计算题求解链 · 共 16 条公式</p>
+
+<div class="box">
+  <strong>使用方法（五分钟）</strong>
+  <ol style="margin:8px 0 0">
+    <li>翻到教材对应章节，找到公式框</li>
+    <li>对照「我实现的公式」，在「一致」或「不一致」上打勾</li>
+    <li>不一致的，把书上原式抄进「书上写法」空格</li>
+  </ol>
+  <p style="margin:10px 0 0;color:#656d76;font-size:14px">
+    <strong>记号不同不算错</strong>：书用 <code>Q</code> 我写 <code>F</code>、书用 <code>Wz</code> 我写 <code>W</code>，只要算式一样就算一致。
+  </p>
+</div>
+
+<h2>一、静力学（第 2 / 3 / 5 章）</h2>
+<table>
+  <thead>
+    <tr><th>#</th><th>章节</th><th>题型</th><th>我实现的公式</th><th>书上写法</th><th>一致？</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="no">1</td><td class="no">§2-1～2-2</td><td><code>resultant_force</code></td>
+      <td class="f">R = √(F1² + F2² + 2·F1·F2·cosθ)</td>
+      <td class="blank"></td><td class="tick">□ 一致<br>□ 不一致</td>
+    </tr>
+    <tr>
+      <td class="no">2</td><td class="no">§2-3</td><td><code>moment_of_force</code></td>
+      <td class="f">M = x·Fy − y·Fx<br>Fx = F·cosα，Fy = F·sinα<br>（逆时针为正）</td>
+      <td class="blank"></td><td class="tick">□ 一致<br>□ 不一致</td>
+    </tr>
+    <tr>
+      <td class="no">3</td><td class="no">§3-2</td><td><code>reaction_simply_supported</code></td>
+      <td class="f">Ra = F(L − a) / L</td>
+      <td class="blank"></td><td class="tick">□ 一致<br>□ 不一致</td>
+    </tr>
+    <tr>
+      <td class="no">4</td><td class="no">§3-5</td><td><code>truss_member_force</code></td>
+      <td class="f"><strong>对称两杆特例</strong><br>N = P / (2·sinθ)</td>
+      <td class="blank"></td><td class="tick">□ 一致<br>□ 不一致<br>□ 无对应例题</td>
+    </tr>
+    <tr>
+      <td class="no">5</td><td class="no">§5-1～5-3</td><td><code>friction_limit</code></td>
+      <td class="f">Fmax = f · W · cosθ</td>
+      <td class="blank"></td><td class="tick">□ 一致<br>□ 不一致<br>□ 无对应例题</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="warn">
+  <strong>第 4 条要特别注意</strong>：书 §3-5 讲的是<strong>通用节点法</strong>（解平衡方程），而我为了能用纯文字描述题目，
+  简化成了「两根对称杆 + 一个竖向荷载」的特例。若书上没有对应的对称例题，这条公式就<strong>没有教材原题可对照</strong>——
+  请在「一致？」里勾「无对应例题」。
+</div>
+<div class="warn">
+  <strong>第 5 条同理</strong>：§5-3 通常考「求维持平衡所需推力」或「判断自锁」，我只做了「求最大静摩擦力」。
+  若书上无此形态的例题，勾「无对应例题」。
+</div>
+
+<h2>二、材料力学（第 7～16 章）</h2>
+<table>
+  <thead>
+    <tr><th>#</th><th>章节</th><th>题型</th><th>我实现的公式</th><th>书上写法</th><th>一致？</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="no">6</td><td class="no">§7-3</td><td><code>axial_stress</code></td>
+      <td class="f">σ = F / A，A = πd²/4</td>
+      <td class="blank"></td><td class="tick">□ 一致<br>□ 不一致</td>
+    </tr>
+    <tr>
+      <td class="no">7</td><td class="no">§7-7</td><td><code>axial_deformation</code></td>
+      <td class="f">ΔL = F·L / (E·A)</td>
+      <td class="blank"></td><td class="tick">□ 一致<br>□ 不一致</td>
+    </tr>
+    <tr>
+      <td class="no">8</td><td class="no">§8-1</td><td><code>shear_stress</code></td>
+      <td class="f">τ = F / (n·A)，A = πd²/4<br>n = 剪切面数（单剪 1，双剪 2）</td>
+      <td class="blank"></td><td class="tick">□ 一致<br>□ 不一致</td>
+    </tr>
+    <tr>
+      <td class="no">9</td><td class="no">§9-4</td><td><code>torsion_shear</code></td>
+      <td class="f">τmax = T / Wp，Wp = πd³/16</td>
+      <td class="blank"></td><td class="tick">□ 一致<br>□ 不一致</td>
+    </tr>
+    <tr>
+      <td class="no">10</td><td class="no">§9-5</td><td><code>torsion_angle</code></td>
+      <td class="f">φ = T·L / (G·Ip)，Ip = πd⁴/32<br>输出单位：<strong>度</strong></td>
+      <td class="blank"></td><td class="tick">□ 一致<br>□ 不一致</td>
+    </tr>
+    <tr>
+      <td class="no">11</td><td class="no">§10-3</td><td><code>section_inertia_parallel</code></td>
+      <td class="f">I = Ic + A·d²，Ic = b·h³/12</td>
+      <td class="blank"></td><td class="tick">□ 一致<br>□ 不一致</td>
+    </tr>
+    <tr>
+      <td class="no">12</td><td class="no">§12-2</td><td><code>bending_stress</code></td>
+      <td class="f">σ = M / W，W = b·h²/6<br>M = FL/4（简支跨中）<br>M = FL（悬臂端）</td>
+      <td class="blank"></td><td class="tick">□ 一致<br>□ 不一致</td>
+    </tr>
+    <tr>
+      <td class="no">13</td><td class="no">§13-4</td><td><code>bending_deflection</code></td>
+      <td class="f">δ = FL³/(48EI)（简支跨中）<br>δ = FL³/(3EI)（悬臂端）<br>I = b·h³/12</td>
+      <td class="blank"></td><td class="tick">□ 一致<br>□ 不一致</td>
+    </tr>
+    <tr>
+      <td class="no">14</td><td class="no">§14-2</td><td><code>principal_stress</code></td>
+      <td class="f">σ1 = (σx+σy)/2<br>　　+ √[((σx−σy)/2)² + τxy²]</td>
+      <td class="blank"></td><td class="tick">□ 一致<br>□ 不一致</td>
+    </tr>
+    <tr>
+      <td class="no">15</td><td class="no">§15-2</td><td><code>combined_stress</code></td>
+      <td class="f">σmax = F/A + F·e/W<br>A = πd²/4，W = πd³/32</td>
+      <td class="blank"></td><td class="tick">□ 一致<br>□ 不一致</td>
+    </tr>
+    <tr>
+      <td class="no">16</td><td class="no">§16-2～16-3</td><td><code>buckling</code></td>
+      <td class="f">Pcr = π²EI / (μL)²，I = πd⁴/64<br>μ：两端铰支 1.0<br>　　一端固定一端自由 2.0<br>　　两端固定 0.5</td>
+      <td class="blank"></td><td class="tick">□ 一致<br>□ 不一致</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="warn">
+  <strong>第 14 条要特别注意</strong>：<code>τxy</code> 的正负号约定各书不一。若书上把某方向的剪应力定为负，
+  我的公式会给出另一个值（绝对值相同）。<strong>只差符号不算错，是约定差异</strong>——
+  此时该改的是题目的答案符号，不是公式。
+</div>
+
+<h2>三、核完之后</h2>
+<table>
+  <thead><tr><th>情况</th><th>动作</th></tr></thead>
+  <tbody>
+    <tr><td>全部 ✅</td><td>直接把 32 题教材答案填进 jsonl，跑 <code>verify_against_textbook.py</code></td></tr>
+    <tr><td>有 ❌（算式不同）</td><td>把书上原式发我，我改 <code>tools/calc.py</code> 的对应函数</td></tr>
+    <tr><td>有「无对应例题」</td><td>该题替换成教材同节的原题；或保留但答案留空，README 里计入「无外部校验」的题数</td></tr>
+    <tr><td>只有符号约定不同</td><td>不改公式，填答案时按本题约定的符号填</td></tr>
+  </tbody>
+</table>
+
+<div class="box">
+  <strong>一条原则</strong>：公式核对的优先级<strong>高于</strong>抄答案。
+  因为公式错了，你抄的 32 条答案会全部报冲突，你会以为是抄错，白折腾一轮。
+</div>
+
+<p class="foot">
+  打印建议：浏览器 Ctrl+P，缩放 90%，A4 纵向，勾选「背景图形」可保留底色。<br>
+  改完公式后的固定动作：<code>recalc_answers.py --write</code> → <code>run_eval.py --mode oracle</code>
+</p>
+
+</body>
+</html>

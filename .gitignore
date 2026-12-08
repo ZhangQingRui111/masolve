@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+.streamlit/secrets.toml
+.DS_Store
+
+# 本地便捷入口（每台机器自己生成，不进仓库）
+py.cmd

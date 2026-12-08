@@ -1,0 +1,165 @@
+"""教材答案 vs 公式库 —— 外部校验。
+
+回答的问题是：**"你们的公式库算得对不对，凭什么信？"**
+答案不是"我们调试过"，而是"每一题都和教材印刷答案对过，最大偏差 X%"。
+
+这个脚本做两件事：
+1. 逐题比对 dataset 里的 `tb_answer`（人工抄自教材）与公式库计算值，报告偏差
+2. 自动生成 `docs/答案对照表.md` —— 评审可直接看的那一页
+
+用法：
+    python scripts/verify_against_textbook.py
+    python scripts/verify_against_textbook.py --strict   # 有任何冲突就返回非零（CI 用）
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
+except Exception:
+    pass
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from tools.calc import run_calc  # noqa: E402
+
+DATA = ROOT / "evals" / "dataset.jsonl"
+OUT_MD = ROOT / "docs" / "答案对照表.md"
+
+# 判定门限（相对偏差）
+OK = 0.01        # ≤1%：教材有效数字截断导致，属正常
+MINOR = 0.03     # 1%~3%：需看是否抄错有效数字
+CONFLICT = 0.03  # >3%：必须人工裁决
+
+
+def rel(got: float, want: float) -> float:
+    if want == 0:
+        return abs(got - want)
+    return abs(got - want) / abs(want)
+
+
+def verdict(err: float) -> str:
+    if err <= OK:
+        return "✅ 一致"
+    if err <= CONFLICT:
+        return "⚠️ 有效数字差异"
+    return "❌ 冲突，需裁决"
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--strict", action="store_true")
+    args = ap.parse_args()
+
+    rows = [json.loads(l) for l in DATA.read_text(encoding="utf-8").splitlines() if l.strip()]
+
+    checked, missing, problems = [], [], []
+    for row in rows:
+        rid = row["id"]
+        tb = row.get("tb_answer")
+        calc = run_calc(row["type"], row["params"])
+        calc_val = calc["value"]
+
+        if not isinstance(tb, (int, float)):
+            missing.append((rid, row["type"], calc_val, calc["unit"]))
+            continue
+
+        tb_unit = row.get("tb_unit", row.get("unit"))
+        if tb_unit != calc["unit"]:
+            problems.append(f"{rid}: 教材答案单位 {tb_unit} 与该题规定单位 {calc['unit']} 不一致，请先换算")
+            continue
+
+        err = rel(calc_val, float(tb))
+        checked.append(
+            {
+                "id": rid,
+                "type": row["type"],
+                "tb": float(tb),
+                "calc": calc_val,
+                "unit": calc["unit"],
+                "err": err,
+                "verdict": verdict(err),
+                "ref": row.get("tb_ref", ""),
+                "note": row.get("tb_note", ""),
+            }
+        )
+        if err > CONFLICT:
+            problems.append(f"{rid}: 公式库 {calc_val:.6g} 与教材 {tb:.6g} 偏差 {err * 100:.1f}%")
+
+    # ---------------- 终端报告 ----------------
+    print(f"共 {len(rows)} 题，其中 {len(checked)} 题已录入教材答案，{len(missing)} 题待补\n")
+
+    if checked:
+        worst = max(checked, key=lambda x: x["err"])
+        avg = sum(x["err"] for x in checked) / len(checked)
+        print(f"与教材答案的平均偏差: {avg * 100:.3f}%")
+        print(f"最大偏差: {worst['id']} —— {worst['err'] * 100:.3f}%（{worst['verdict']}）\n")
+        for x in sorted(checked, key=lambda x: -x["err"]):
+            print(
+                f"  {x['verdict']:<16} {x['id']:<6} 教材 {x['tb']:<10.6g} 公式 {x['calc']:<10.6g} "
+                f"{x['unit']:<8} 偏差 {x['err'] * 100:6.3f}%"
+            )
+
+    if missing:
+        print(f"\n还没有教材答案的题（{len(missing)} 道）：")
+        for rid, qtype, v, u in missing:
+            print(f"  · {rid:<6} {qtype:<28} 公式库值 {v:.6g} {u}")
+
+    if problems:
+        print(f"\n需要人工裁决（{len(problems)} 条）：")
+        for p in problems:
+            print(f"  ✗ {p}")
+
+    # ---------------- 生成 Markdown ----------------
+    lines = [
+        "# 教材答案对照表",
+        "",
+        "> 本表由 `scripts/verify_against_textbook.py` 自动生成，请勿手改。",
+        "> 左列是**教材印刷答案**（外部真值，人工抄录，不可由代码重算）；",
+        "> 中列是**本项目公式库计算值**。两者对得上，公式库才可信。",
+        "",
+    ]
+    if checked:
+        avg = sum(x["err"] for x in checked) / len(checked)
+        worst = max(checked, key=lambda x: x["err"])
+        n_ok = sum(1 for x in checked if x["err"] <= OK)
+        lines += [
+            f"- 已对照：**{len(checked)} / {len(rows)}** 题",
+            f"- 平均偏差：**{avg * 100:.3f}%**，最大偏差：**{worst['err'] * 100:.3f}%**（{worst['id']}）",
+            f"- 偏差 ≤1% 的题：**{n_ok} / {len(checked)}**",
+            "",
+            "| 题号 | 题型 | 教材答案 | 公式库计算值 | 相对偏差 | 判定 | 出处 |",
+            "|---|---|---|---|---|---|---|",
+        ]
+        for x in checked:
+            lines.append(
+                f"| {x['id']} | `{x['type']}` | {x['tb']:.6g} {x['unit']} | "
+                f"{x['calc']:.6g} {x['unit']} | {x['err'] * 100:.3f}% | {x['verdict']} | {x['ref']} |"
+            )
+    else:
+        lines.append("**尚未录入教材答案。** 录入后重跑脚本即可生成对照表。")
+
+    if missing:
+        lines += ["", f"## 待补教材答案（{len(missing)} 道）", "", "| 题号 | 题型 | 公式库计算值 |", "|---|---|---|"]
+        for rid, qtype, v, u in missing:
+            lines.append(f"| {rid} | `{qtype}` | {v:.6g} {u} |")
+
+    if problems:
+        lines += ["", "## 需人工裁决", ""] + [f"- {p}" for p in problems]
+
+    OUT_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"\n已生成: {OUT_MD}")
+
+    if args.strict and problems:
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

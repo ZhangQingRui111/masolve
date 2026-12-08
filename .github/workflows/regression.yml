@@ -1,0 +1,44 @@
+name: regression
+
+# 每次 push 都跑一遍 oracle 回归（免费、不调 API）。
+# 作用：只要有人改了公式库或评测集，答案与实现的漂移会被立刻发现。
+on:
+  push:
+  pull_request:
+
+jobs:
+  oracle-eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Oracle regression (公式库 vs 数据集答案)
+        run: python evals/run_eval.py --mode oracle
+
+  smoke:
+    # full 模式需要 API key；在仓库 Settings → Secrets 里配 MASOLVE_API_KEY 才会跑。
+    # 只跑 3 题，成本约 1 分钱，用于防止 prompt 改动直接让链崩掉。
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name == 'pull_request' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Smoke test (3 questions)
+        env:
+          MASOLVE_API_KEY: ${{ secrets.MASOLVE_API_KEY }}
+          MASOLVE_BASE_URL: ${{ secrets.MASOLVE_BASE_URL }}
+          MASOLVE_MODEL: ${{ secrets.MASOLVE_MODEL }}
+        run: |
+          if [ -z "$MASOLVE_API_KEY" ]; then
+            echo "未配置 MASOLVE_API_KEY，跳过 smoke";
+            exit 0;
+          fi
+          python evals/run_eval.py --mode full --limit 3 --tag ci-smoke

@@ -52,10 +52,24 @@ def get_client():
         from openai import OpenAI
 
         key = os.getenv("MASOLVE_API_KEY")
-        if not key:
-            raise RuntimeError("缺少 MASOLVE_API_KEY（可写在 .env 或 Streamlit secrets 中）")
+        if not key or not key.strip() or key.strip() in ("sk-xxxxxxxxxxxxxxxx", ""):
+            env_path = ROOT / ".env"
+            raise RuntimeError(
+                "\n" + "=" * 66 + "\n"
+                "缺少 MASOLVE_API_KEY。\n\n"
+                f"配置文件位置：{env_path}\n"
+                f"（当前{'存在' if env_path.exists() else '不存在'}）\n\n"
+                "修复方法：\n"
+                "  1. 若 .env 不存在：Copy-Item .env.example .env\n"
+                "  2. 用 Cursor / 记事本打开 .env，把 MASOLVE_API_KEY 改成真实 key\n"
+                "  3. 确认 MASOLVE_MODEL=deepseek-flash、MASOLVE_THINKING=disabled\n\n"
+                "验收命令（约 1 分钱）：\n"
+                "  masolve evals\\run_eval.py --mode full --limit 3 --tag smoke\n"
+                "  （若 masolve 函数未生效：.\\.venv\\Scripts\\python.exe evals\\run_eval.py --mode full --limit 3 --tag smoke）\n"
+                + "=" * 66
+            )
         _client = OpenAI(
-            api_key=key,
+            api_key=key.strip(),
             base_url=os.getenv("MASOLVE_BASE_URL", DEFAULT_BASE_URL),
         )
     return _client

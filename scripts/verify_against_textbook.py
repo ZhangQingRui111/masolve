@@ -44,6 +44,28 @@ def rel(got: float, want: float) -> float:
     return abs(got - want) / abs(want)
 
 
+# 防乌龙阀：拦住“把自己的改编产物当成教材”
+_FORBIDDEN = ("题目+答案", "改编产物", "dataset", "jsonl", "题目答案修订")
+import re as _re
+_OWN_ID = _re.compile(r"^[SM]-\d{2}$")
+_LOOKS_LIKE_BOOK = _re.compile(r"(习题|例题|例|练习|§|p\.?\s*\d+|第\s*\d+\s*版)")
+
+
+def check_tb_ref(row: dict) -> str | None:
+    """检查 tb_ref 是否真的指向教材。这是防止“自证循环”重演的唯一闸门。"""
+    ref = (row.get("tb_ref") or "").strip()
+    if not ref:
+        return None  # 没填也不报，由 tb_answer 是否为空决定
+    for bad in _FORBIDDEN:
+        if bad in ref:
+            return f"tb_ref 指向了改编产物（含「{bad}」），不是教材，拒绝作为外部真值"
+    if _OWN_ID.match(ref):
+        return f"tb_ref 是本项目题号「{ref}」，不是教材题号（应形如 习题12-8 / 例9-2）"
+    if row.get("tb_answer") is not None and not _LOOKS_LIKE_BOOK.search(ref):
+        return f"tb_ref「{ref}」不像教材出处（应含 习题/例/§/页码/版次）"
+    return None
+
+
 def verdict(err: float) -> str:
     if err <= OK:
         return "✅ 一致"
@@ -60,14 +82,18 @@ def main() -> int:
     rows = [json.loads(l) for l in DATA.read_text(encoding="utf-8").splitlines() if l.strip()]
 
     checked, missing, problems = [], [], []
+    stale_tb = []
     for row in rows:
         rid = row["id"]
+        bad_ref = check_tb_ref(row)
+        if bad_ref:
+            problems.append(f"{rid}: {bad_ref}")
         tb = row.get("tb_answer")
         calc = run_calc(row["type"], row["params"])
         calc_val = calc["value"]
 
         if not isinstance(tb, (int, float)):
-            missing.append((rid, row["type"], calc_val, calc["unit"]))
+            missing.append((rid, row["type"], calc_val, calc["unit"], row.get("tb_ref") or ""))
             continue
 
         tb_unit = row.get("tb_unit", row.get("unit"))
@@ -108,8 +134,9 @@ def main() -> int:
 
     if missing:
         print(f"\n还没有教材答案的题（{len(missing)} 道）：")
-        for rid, qtype, v, u in missing:
-            print(f"  · {rid:<6} {qtype:<28} 公式库值 {v:.6g} {u}")
+        for rid, qtype, v, u, ref in missing:
+            tag = f"  [{ref}]" if ref else ""
+            print(f"  · {rid:<6} {qtype:<28} 公式库值 {v:.6g} {u}{tag}")
 
     if problems:
         print(f"\n需要人工裁决（{len(problems)} 条）：")
@@ -146,9 +173,9 @@ def main() -> int:
         lines.append("**尚未录入教材答案。** 录入后重跑脚本即可生成对照表。")
 
     if missing:
-        lines += ["", f"## 待补教材答案（{len(missing)} 道）", "", "| 题号 | 题型 | 公式库计算值 |", "|---|---|---|"]
-        for rid, qtype, v, u in missing:
-            lines.append(f"| {rid} | `{qtype}` | {v:.6g} {u} |")
+        lines += ["", f"## 待补教材答案（{len(missing)} 道）", "", "| 题号 | 题型 | 公式库计算值 | 当前标注 |", "|---|---|---|---|"]
+        for rid, qtype, v, u, ref in missing:
+            lines.append(f"| {rid} | `{qtype}` | {v:.6g} {u} | {ref} |")
 
     if problems:
         lines += ["", "## 需人工裁决", ""] + [f"- {p}" for p in problems]

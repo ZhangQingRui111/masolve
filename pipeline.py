@@ -25,8 +25,14 @@ from tools.spec import ROOT, TYPE_SPEC, param_spec_json, type_menu
 PROMPT_DIR = ROOT / "prompts"
 
 DEFAULT_BASE_URL = "https://api.deepseek.com/v1"
-DEFAULT_MODEL = "deepseek-chat"
+DEFAULT_MODEL = "deepseek-flash"
 MAX_REPAIR = int(os.getenv("MASOLVE_MAX_REPAIR", "2"))
+
+# DeepSeek V4 系列默认开启思考模式，会带来两个连锁问题：
+#   1) 思考模式不支持 temperature，本项目的 temperature=0 会被静默忽略
+#   2) 思维链会先占满 max_tokens，导致 content 为空、JSON 解析失败
+# 所以默认关闭思考模式，需要对比时可设 MASOLVE_THINKING=high 打开。
+THINKING = os.getenv("MASOLVE_THINKING", "disabled").strip().lower()
 
 # 用于成本核算的单价（元 / 百万 token），按你实际使用的模型改。
 PRICE_IN = float(os.getenv("MASOLVE_PRICE_IN", "2.0"))
@@ -65,12 +71,19 @@ def usage_report() -> dict:
 
 
 def _chat(messages: list[dict], temperature: float = 0.0, max_tokens: int = 1000) -> str:
-    resp = get_client().chat.completions.create(
-        model=get_model(),
-        messages=messages,
-        temperature=temperature,
-        max_tokens=max_tokens,
-    )
+    kwargs = {
+        "model": get_model(),
+        "messages": messages,
+        "temperature": temperature,
+        "max_tokens": max_tokens,
+    }
+    # thinking 对象优先级高于 reasoning_effort（DeepSeek 官方文档）
+    if THINKING == "disabled":
+        kwargs["extra_body"] = {"thinking": {"type": "disabled"}}
+    elif THINKING in ("low", "high", "max"):
+        kwargs["reasoning_effort"] = THINKING
+
+    resp = get_client().chat.completions.create(**kwargs)
     if resp.usage:
         USAGE["calls"] += 1
         USAGE["prompt_tokens"] += resp.usage.prompt_tokens

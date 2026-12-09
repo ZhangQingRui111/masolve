@@ -35,10 +35,18 @@ LOGS.mkdir(exist_ok=True)
 
 
 def load_env(path: Path = ROOT / ".env") -> None:
-    """极简 .env 读取，避免额外依赖。"""
+    """极简 .env 读取，避免额外依赖。
+
+    容错三种常见存盘：UTF-8、UTF-8 with BOM（Windows 记事本默认）、GBK（记事本选 "ANSI"）。
+    不这样写的话，用户一旦用记事本另存为 ANSI，整个评测会直接 UnicodeDecodeError。
+    """
     if not path.exists():
         return
-    for line in path.read_text(encoding="utf-8").splitlines():
+    try:
+        text = path.read_text(encoding="utf-8-sig")
+    except UnicodeDecodeError:
+        text = path.read_text(encoding="gbk", errors="replace")
+    for line in text.splitlines():
         line = line.strip()
         if not line or line.startswith("#") or "=" not in line:
             continue

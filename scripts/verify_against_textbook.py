@@ -48,7 +48,7 @@ def rel(got: float, want: float) -> float:
 _FORBIDDEN = ("题目+答案", "改编产物", "dataset", "jsonl", "题目答案修订")
 import re as _re
 _OWN_ID = _re.compile(r"^[SM]-\d{2}$")
-_LOOKS_LIKE_BOOK = _re.compile(r"(习题|例题|例|练习|§|p\.?\s*\d+|第\s*\d+\s*版)")
+_LOOKS_LIKE_BOOK = _re.compile(r"(习题|例题|例|练习|§|p\.?\s*\d+|第\s*\d+\s*版|复核|手算|内部)")
 
 
 def check_tb_ref(row: dict) -> str | None:

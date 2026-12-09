@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>MaSolve 备忘录 · 封版前四件事</title>
+<style>
+  :root{--line:#d0d7de;--ink:#1f2328;--muted:#656d76;--ok:#1a7f37;--warn:#9a6700;--red:#cf222e}
+  *{box-sizing:border-box}
+  body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink);
+       max-width:860px;margin:26px auto;padding:0 22px 80px;line-height:1.7;font-size:14.5px}
+  h1{font-size:23px;margin:0 0 4px}
+  .sub{color:var(--muted);margin:0 0 14px;font-size:13px}
+  .bar{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);
+       padding:8px 0;font-size:13px;color:var(--muted);z-index:9}
+  .bar b{color:var(--ink)}
+  h2{font-size:18px;margin:30px 0 10px;padding:8px 12px;background:#0969da;color:#fff;border-radius:5px}
+  h2 .n{opacity:.75;margin-right:8px}
+  .why{background:#f6f8fa;border-left:4px solid #0969da;padding:9px 13px;border-radius:4px;
+       margin:10px 0;font-size:13px;color:#444}
+  .st{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);
+      border-radius:5px;margin:8px 0;background:#fff}
+  .st input{margin-top:5px;width:16px;height:16px;flex:0 0 auto;cursor:pointer}
+  .st .body{flex:1}
+  .st .t{font-weight:600}
+  .st.done{background:#f2fbf5;border-color:#aceebb}
+  .st.done .t{text-decoration:line-through;color:var(--muted)}
+  code{font-family:Consolas,monospace;background:#eef1f4;padding:1px 5px;border-radius:3px;font-size:13px}
+  pre{background:#0d1117;color:#e6edf3;padding:10px 12px;border-radius:5px;overflow-x:auto;
+      font-family:Consolas,monospace;font-size:12.5px;line-height:1.6;margin:8px 0}
+  .chk{color:var(--ok);font-weight:600;font-size:13px;margin-top:4px}
+  .pit{color:var(--warn);font-size:13px;margin-top:4px}
+  .bad{color:var(--red);font-weight:600}
+  table{border-collapse:collapse;width:100%;margin:10px 0;font-size:13px}
+  th,td{border:1px solid var(--line);padding:6px 9px;text-align:left}
+  th{background:#f6f8fa}
+  .foot{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+  @media print{.bar{display:none} h2{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+
+<h1>备忘录 · 封版前四件事</h1>
+<p class="sub">MaSolve《工程力学》计算题求解链 · 勾选会被浏览器记住，刷新不丢</p>
+<div class="bar">进度：<b id="pct">0 / 0</b> · 四项全绿才进入 v0.1</div>
+
+<div class="why">
+<b>顺序不能换。</b> 1 是钥匙，2 是校准，3 是封版线，4 才开始出分。
+<b>第 3 步做完就封版</b>——之后题库、公式、判分脚本一律不许动，否则所有日志作废。
+</div>
+
+<!-- ============ 1 ============ -->
+<h2><span class="n">01</span>复制 .env、填 key、藏好</h2>
+
+<div class="why">
+没有 key 跑不了真实评测，但 <b>key 泄露 = 事故</b>。这一步同时做两件事：让它能用、让它不漏。
+</div>
+
+<div class="st"><input type="checkbox" id="c1"><div class="body">
+  <div class="t">1.1 确认 .env 存在（不存在就从样例复制）</div>
+<pre>cd "$env:USERPROFILE\Desktop\masolve"
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+notepad .env</pre>
+  <div class="chk">✅ 看到三行：MASOLVE_API_KEY / MASOLVE_MODEL / MASOLVE_THINKING</div>
+</div></div>
+
+<div class="st"><input type="checkbox" id="c2"><div class="body">
+  <div class="t">1.2 填 key，并确认另外两行是这两个值</div>
+<pre>MASOLVE_API_KEY=sk-你的真key
+MASOLVE_MODEL=deepseek-flash
+MASOLVE_THINKING=disabled</pre>
+  <div class="pit">⚠️ <code>THINKING</code> 必须是 <code>disabled</code>。开着思考模式会让 temperature 失效，
+  并把 max_tokens 吃光，导致 JSON 解析失败。这是换模型时最大的坑。</div>
+</div></div>
+
+<div class="st"><input type="checkbox" id="c3"><div class="body">
+  <div class="t">1.3 验收：冒烟测试 3 题（约 1 分钱）</div>
+<pre>masolve evals\run_eval.py --mode full --limit 3 --tag smoke</pre>
+  <div class="chk">✅ 输出「3/3」或至少无异常、有 PASS；若报 401 → key 错；报 model 不存在 → 模型名错</div>
+</div></div>
+
+<div class="st"><input type="checkbox" id="c4"><div class="body">
+  <div class="t">1.4 藏好：确认 .env 不会被提交</div>
+<pre>git check-ignore -v .env          # 应输出 .gitignore 命中
+git status --short                # 不应出现 .env</pre>
+  <div class="chk">✅ 两条命令都符合预期</div>
+  <div class="pit">⚠️ 三不要：不要 <code>git add -f .env</code>；不要把 key 贴进聊天/截图/录屏；
+  不要在录屏时让终端停在 .env 内容上。</div>
+</div></div>
+
+<!-- ============ 2 ============ -->
+<h2><span class="n">02</span>一起核对组员给的公式表</h2>
+
+<div class="why">
+公式是<b>算式共通、约定不同</b>。这一步只解决一件事：确认我实现的 16 条公式，算式和你书上一致。
+记号差异（<code>Q</code> vs <code>F</code>、<code>Wz</code> vs <code>W</code>）<b>不算错</b>。
+</div>
+
+<div class="st"><input type="checkbox" id="c5"><div class="body">
+  <div class="t">2.1 打开核对表，按章逐个过一遍</div>
+<pre>start "$env:USERPROFILE\Desktop\masolve\docs\公式核对表.html"</pre>
+  <div class="chk">✅ 16 条每条都有一个结论：一致 / 不一致 / 无对应例题</div>
+</div></div>
+
+<div class="st"><input type="checkbox" id="c6"><div class="body">
+  <div class="t">2.2 只看这 4 条（其余 12 条是标准公式，扫一眼即可）</div>
+  <table>
+    <tr><th>条目</th><th>为什么单独看</th></tr>
+    <tr><td>§14-2 主应力</td><td><code>τxy</code> 正负约定各书不同，可能只差符号</td></tr>
+    <tr><td>§9-5 扭转角</td><td>我输出的是<b>度</b>，书上例题可能给弧度</td></tr>
+    <tr><td>§3-5 桁架</td><td>我简化成对称两杆特例，书上可能是通用节点法</td></tr>
+    <tr><td>§5 摩擦</td><td>书上常考「判断是否静止」，我只做「求最大静摩擦力」</td></tr>
+  </table>
+</div></div>
+
+<div class="st"><input type="checkbox" id="c7"><div class="body">
+  <div class="t">2.3 有不一致的，把书上原式发我，我改代码</div>
+  <div class="chk">✅ 改完跑 <code>recalc_answers.py --write</code> → <code>oracle</code> 仍 32/32</div>
+  <div class="pit">⚠️ 判据：<b>算式不同</b>才要改；只差符号约定 → 不改公式。</div>
+</div></div>
+
+<!-- ============ 3 ============ -->
+<h2><span class="n">03</span>内部复核并封版</h2>
+
+<div class="why">
+教材那条路已判定走不通（32 题里 24 题教材无对应单体题）。第二来源改为
+<b>两名队员独立手算</b>——只要算的人是独立的，它就不是自证循环。
+</div>
+
+<div class="st"><input type="checkbox" id="c8"><div class="body">
+  <div class="t">3.1 打印两份手算版（A、B 各一份）</div>
+<pre>start "$env:USERPROFILE\Desktop\masolve\docs\题目清单-手算版.html"
+# 浏览器 Ctrl+P → A4 纵向 → 勾「背景图形」</pre>
+  <div class="chk">✅ 两份都打出来了，注意这版<b>不含答案</b></div>
+  <div class="pit">⚠️ 绝不能给组员看 <code>题目清单.md</code>（含答案）或 <code>内部复核表.md</code> 的代码值列。</div>
+</div></div>
+
+<div class="st"><input type="checkbox" id="c9"><div class="body">
+  <div class="t">3.2 A、B 各自独立算 32 题（每人约 1 小时）</div>
+  <div class="chk">✅ 两人交回两份填好的纸，差异 &gt;1% 的题单独标出</div>
+  <div class="pit">⚠️ 规则：不互相看、不看代码输出；单位按题目给的算，不要自己换算。</div>
+</div></div>
+
+<div class="st"><input type="checkbox" id="c10"><div class="body">
+  <div class="t">3.3 抄进复核表，把一致的题写回题库</div>
+<pre>notepad "$env:USERPROFILE\Desktop\masolve\docs\内部复核表.md"</pre>
+  <div class="chk">✅ 覆盖 32/32；A、B 一致且与代码一致 = 该题通过</div>
+  <div class="pit">⚠️ 若「A、B 一致但与代码不一致」→ <b>代码错了</b>，告诉我，我改公式库。</div>
+</div></div>
+
+<div class="st"><input type="checkbox" id="c11"><div class="body">
+  <div class="t">3.4 回填 tb_ref / tb_answer，跑三项验证</div>
+<pre>masolve scripts\recalc_answers.py --write
+masolve scripts\verify_against_textbook.py
+masolve evals\run_eval.py --mode oracle</pre>
+  <div class="chk">✅ verify 显示「已对照 N/32」；oracle 显示 <b>32/32 = 100.0%</b></div>
+  <div class="pit">⚠️ <code>tb_ref</code> 写「内部复核（A/B）」；闸门会拦「题目+答案」这类改编产物出处。</div>
+</div></div>
+
+<div class="st"><input type="checkbox" id="c12"><div class="body">
+  <div class="t">3.5 封版提交 —— 这是分界线</div>
+<pre>git add -A
+git commit -m "[eval] 评测集定版 v1：32 题答案经双人独立复核"</pre>
+  <div class="chk">✅ 提交成功，<code>git status</code> 干净</div>
+  <div class="pit"><span class="bad">封版后禁止改动：</span><code>dataset.jsonl</code> / <code>calc.py</code> /
+  <code>spec.py</code> / <code>run_eval.py</code> / <code>pipeline.py</code>。
+  改了就必须把已跑的所有日志删掉重跑。</div>
+</div></div>
+
+<!-- ============ 4 ============ -->
+<h2><span class="n">04</span>跑 v0.1（含对照组）</h2>
+
+<div class="why">
+从这一步开始出分。<b>baseline 只跑一次</b>，它是「不拆链」的对照组；
+v0.1 是「拆了链但 prompt 还粗糙」的起点。两条线之间那一段，就是你的第一个结论。
+</div>
+
+<div class="st"><input type="checkbox" id="c13"><div class="body">
+  <div class="t">4.1 先跑对照组（一次性，之后不再跑）</div>
+<pre>masolve evals\run_eval.py --mode baseline --tag v0.1-baseline</pre>
+  <div class="chk">✅ <code>logs/eval_baseline_v0.1-baseline_*.json</code> 生成</div>
+</div></div>
+
+<div class="st"><input type="checkbox" id="c14"><div class="body">
+  <div class="t">4.2 再跑 v0.1（真实起点，约 4–6 分钟）</div>
+<pre>masolve evals\run_eval.py --mode full --tag v0.1</pre>
+  <div class="chk">✅ <code>logs/eval_full_v0.1_*.json</code> 生成，终端打印总通过率</div>
+</div></div>
+
+<div class="st"><input type="checkbox" id="c15"><div class="body">
+  <div class="t">4.3 看失败样本，定 v0.2 改哪个文件</div>
+<pre>notepad "$env:USERPROFILE\Desktop\masolve\logs\fails_full_v0.1.jsonl"</pre>
+  <table>
+    <tr><th>失败症状</th><th>改哪个 prompt</th></tr>
+    <tr><td>题型判错</td><td><code>prompts/01_classify.md</code></td></tr>
+    <tr><td>参数抽错 / 单位错</td><td><code>prompts/02_extract.md</code></td></tr>
+    <tr><td>自检失败后重抽仍错</td><td><code>prompts/03_repair.md</code></td></tr>
+  </table>
+  <div class="chk">✅ 能说出「失败集中在哪一类、占比多少」</div>
+</div></div>
+
+<div class="st"><input type="checkbox" id="c16"><div class="body">
+  <div class="t">4.4 提交 + 记日志</div>
+<pre>git add -A
+git commit -m "[log] v0.1 基线评测：通过率 XX%"
+# 然后填 docs\迭代日志.md 的 v0.1 段</pre>
+  <div class="chk">✅ <code>logs/</code> 已入库（<code>git ls-files logs/</code> 能看到）</div>
+</div></div>
+
+<div class="foot">
+四步全绿后：v0.2 → v0.5，每版一条命令 + 一次 commit。全程机器时间约 25 分钟，
+但每版改 prompt 与读失败样本要 1–2 小时。曲线出来后再填 README 的 <code>__%</code>。
+</div>
+
+<script>
+(function(){
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('input[type=checkbox]'));
+  var pct = document.getElementById('pct');
+  function key(i){ return 'masolve-memo-' + i; }
+  boxes.forEach(function(b, i){
+    if (localStorage.getItem(key(i)) === '1') { b.checked = true; b.closest('.st').classList.add('done'); }
+    b.addEventListener('change', function(){
+      localStorage.setItem(key(i), b.checked ? '1' : '0');
+      b.closest('.st').classList.toggle('done', b.checked);
+      update();
+    });
+  });
+  function update(){
+    var n = boxes.filter(function(b){ return b.checked; }).length;
+    pct.textContent = n + ' / ' + boxes.length + (n === boxes.length ? '  ✅ 全部完成' : '');
+  }
+  update();
+})();
+</script>
+</body>
+</html>

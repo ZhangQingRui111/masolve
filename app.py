@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from pathlib import Path
 
 import streamlit as st
@@ -21,6 +22,18 @@ def _secret(key: str, default: str = "") -> str:
         return str(st.secrets.get(key, default))
     except Exception:
         return default
+
+
+def fix_latex(text: str) -> str:
+    """把模型常用的 LaTeX 定界符归一成 Streamlit/KaTeX 认的 $...$ 与 $$...$$。
+
+    模型时常输出 \\( ... \\) 或 \\[ ... \\]，Streamlit 不认，会原样显示成括号。
+    """
+    if not text:
+        return ""
+    text = re.sub(r"\\\[(.+?)\\\]", lambda m: "\n$$\n" + m.group(1).strip() + "\n$$\n", text, flags=re.S)
+    text = re.sub(r"\\\((.+?)\\\)", lambda m: "$" + m.group(1).strip() + "$", text, flags=re.S)
+    return text
 
 
 os.environ.setdefault("MASOLVE_API_KEY", _secret("MASOLVE_API_KEY"))
@@ -101,7 +114,7 @@ if run and question.strip():
 
     if trace.get("explanation"):
         st.markdown("### 讲解")
-        st.markdown(trace["explanation"])
+        st.markdown(fix_latex(trace["explanation"]))
 
     if show_trace:
         st.markdown("### 节点 trace")

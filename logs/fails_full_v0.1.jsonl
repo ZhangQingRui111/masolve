@@ -1,0 +1,1 @@
+{"id": "M-02", "type": "axial_stress", "difficulty": "easy", "unit_ok": true, "got": -254.64790894703253, "want": 254.64790894703253, "want_source": "textbook", "rel_err": 2.0, "correct": false, "note": "结果 -254.648 MPa 超出物理合理区间 [1e-06, 100000.0]，最可能的原因是单位未换算（检查 N/kN、mm/m、MPa/GPa、N·mm/kN·m）", "elapsed_s": 2.45}

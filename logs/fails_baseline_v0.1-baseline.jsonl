@@ -1,0 +1,6 @@
+{"id": "M-07", "type": "torsion_shear", "difficulty": "easy", "unit_ok": true, "got": null, "want": 40.74366543152521, "want_source": "textbook", "rel_err": null, "correct": false, "note": "模型未给出可解析的答案", "elapsed_s": 1.18}
+{"id": "M-08", "type": "torsion_shear", "difficulty": "medium", "unit_ok": true, "got": null, "want": 39.78873577297384, "want_source": "textbook", "rel_err": null, "correct": false, "note": "模型未给出可解析的答案", "elapsed_s": 1.11}
+{"id": "M-09", "type": "torsion_angle", "difficulty": "medium", "unit_ok": true, "got": 0.0204, "want": 1.1672200355597313, "want_source": "textbook", "rel_err": 0.982523, "correct": false, "note": "", "elapsed_s": 1.29}
+{"id": "M-10", "type": "torsion_angle", "difficulty": "hard", "unit_ok": true, "got": 0.0373, "want": 2.1372437174555623, "want_source": "textbook", "rel_err": 0.982548, "correct": false, "note": "", "elapsed_s": 0.69}
+{"id": "M-11", "type": "section_inertia_parallel", "difficulty": "easy", "unit_ok": true, "got": 2.67, "want": 266666666.7, "want_source": "textbook", "rel_err": 1.0, "correct": false, "note": "", "elapsed_s": 2.88}
+{"id": "M-16", "type": "bending_deflection", "difficulty": "hard", "unit_ok": true, "got": 0.016, "want": 16.0, "want_source": "textbook", "rel_err": 0.999, "correct": false, "note": "", "elapsed_s": 1.74}

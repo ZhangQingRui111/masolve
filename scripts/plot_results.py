@@ -135,7 +135,7 @@ def plot_by_type(latest: dict) -> None:
             continue
     base_bt = base["summary"]["by_type"] if base else {}
 
-    types = sorted(set(cur_bt) | set(base_bt), key=lambda t: (base_bt.get(t, 1.0), cur_bt.get(t, 1.0)))
+    types = sorted(set(cur_bt) | set(base_bt), key=lambda t: (base_bt.get(t, 1.0), cur_bt.get(t, 1.0)), reverse=True)
     if not types:
         return
 
@@ -155,8 +155,11 @@ def plot_by_type(latest: dict) -> None:
 
     for i, t in enumerate(types):
         b, c = base_bt.get(t, 0) * 100, cur_bt.get(t, 0) * 100
+        if b == 0:
+            ax.text(1.5, i + h / 2, "基线 0%（全部错）", va="center", fontsize=7.5, color="#d62728")
         if b < 100:
-            ax.text(max(b, c) + 1.5, i, f"+{c - b:.0f}pp", va="center", fontsize=7.5, color="#1a7f37")
+            ax.text(max(b, c) + 1.5, i, f"+{c - b:.0f}pp", va="center", fontsize=8,
+                    color="#1a7f37", fontweight="bold")
     ax.legend(loc="lower right", fontsize=8)
     ax.grid(axis="x", alpha=0.3, linestyle="--")
     fig.tight_layout()

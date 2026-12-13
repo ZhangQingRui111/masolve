@@ -221,7 +221,7 @@ def main():
     print("\n" + "=" * 72)
     print(f"mode={args.mode}  tag={tag}  model={payload['model']}")
     print(f"总通过率: {summary['correct']}/{summary['n']} = {summary['accuracy'] * 100:.1f}%")
-    print(f"判分依据: 其中 {summary['n_textbook_truth']} 题用教材答案，其余用公式库计算值")
+    print(f"判分依据: 其中 {summary['n_textbook_truth']} 题用外部校验值，其余用公式库计算值")
     print(f"分题型: {json.dumps(summary['by_type'], ensure_ascii=False)}")
     print(f"分难度: {json.dumps(summary['by_difficulty'], ensure_ascii=False)}")
     print(f"错误归因: {json.dumps(summary['error_kind'], ensure_ascii=False)}")

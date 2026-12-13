@@ -124,16 +124,16 @@ def main() -> int:
     if checked:
         worst = max(checked, key=lambda x: x["err"])
         avg = sum(x["err"] for x in checked) / len(checked)
-        print(f"与教材答案的平均偏差: {avg * 100:.3f}%")
+        print(f"与外部校验值的平均偏差: {avg * 100:.3f}%")
         print(f"最大偏差: {worst['id']} —— {worst['err'] * 100:.3f}%（{worst['verdict']}）\n")
         for x in sorted(checked, key=lambda x: -x["err"]):
             print(
-                f"  {x['verdict']:<16} {x['id']:<6} 教材 {x['tb']:<10.6g} 公式 {x['calc']:<10.6g} "
+                f"  {x['verdict']:<16} {x['id']:<6} 外部 {x['tb']:<10.6g} 公式 {x['calc']:<10.6g} "
                 f"{x['unit']:<8} 偏差 {x['err'] * 100:6.3f}%"
             )
 
     if missing:
-        print(f"\n还没有教材答案的题（{len(missing)} 道）：")
+        print(f"\n还没有录入外部校验值的题（{len(missing)} 道）：")
         for rid, qtype, v, u, ref in missing:
             tag = f"  [{ref}]" if ref else ""
             print(f"  · {rid:<6} {qtype:<28} 公式库值 {v:.6g} {u}{tag}")

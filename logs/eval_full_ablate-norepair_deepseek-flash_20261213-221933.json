@@ -1,9 +1,9 @@
 {
-  "mode": "oracle",
-  "tag": "v0.1",
-  "model": "none(oracle)",
+  "mode": "full",
+  "tag": "ablate-norepair",
+  "model": "deepseek-flash",
   "prompt_version": "v0.1",
-  "timestamp": "2026-12-13 22:00:46",
+  "timestamp": "2026-12-13 22:19:33",
   "summary": {
     "n": 32,
     "correct": 32,
@@ -38,7 +38,7 @@
       "执行失败": 0,
       "题型判错": 0
     },
-    "avg_elapsed_s": 0.0
+    "avg_elapsed_s": 0.94
   },
   "items": [
     {
@@ -52,7 +52,7 @@
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 2.04
     },
     {
       "id": "S-02",
@@ -65,7 +65,7 @@
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 0.83
     },
     {
       "id": "S-03",
@@ -78,7 +78,7 @@
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 0.85
     },
     {
       "id": "S-04",
@@ -91,7 +91,7 @@
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 0.75
     },
     {
       "id": "S-05",
@@ -104,7 +104,7 @@
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 0.95
     },
     {
       "id": "S-06",
@@ -117,7 +117,7 @@
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 0.9
     },
     {
       "id": "S-07",
@@ -130,7 +130,7 @@
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 0.83
     },
     {
       "id": "S-08",
@@ -143,7 +143,7 @@
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 0.98
     },
     {
       "id": "S-09",
@@ -156,7 +156,7 @@
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 0.81
     },
     {
       "id": "S-10",
@@ -169,7 +169,7 @@
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 1.07
     },
     {
       "id": "M-01",
@@ -182,7 +182,7 @@
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 0.8
     },
     {
       "id": "M-02",
@@ -195,7 +195,7 @@
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 1.03
     },
     {
       "id": "M-03",
@@ -208,7 +208,7 @@
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 0.83
     },
     {
       "id": "M-04",
@@ -221,7 +221,7 @@
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 1.1
     },
     {
       "id": "M-05",
@@ -234,7 +234,7 @@
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 0.76
     },
     {
       "id": "M-06",
@@ -247,7 +247,7 @@
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 0.91
     },
     {
       "id": "M-07",
@@ -260,7 +260,7 @@
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 0.81
     },
     {
       "id": "M-08",
@@ -273,7 +273,7 @@
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 0.68
     },
     {
       "id": "M-09",
@@ -286,7 +286,7 @@
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 1.0
     },
     {
       "id": "M-10",
@@ -299,7 +299,7 @@
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 1.16
     },
     {
       "id": "M-11",
@@ -312,7 +312,7 @@
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 0.83
     },
     {
       "id": "M-12",
@@ -325,7 +325,7 @@
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 0.99
     },
     {
       "id": "M-13",
@@ -338,7 +338,7 @@
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 0.96
     },
     {
       "id": "M-14",
@@ -351,7 +351,7 @@
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 0.8
     },
     {
       "id": "M-15",
@@ -364,7 +364,7 @@
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 1.07
     },
     {
       "id": "M-16",
@@ -377,7 +377,7 @@
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 1.07
     },
     {
       "id": "M-17",
@@ -390,7 +390,7 @@
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 1.04
     },
     {
       "id": "M-18",
@@ -403,7 +403,7 @@
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 0.73
     },
     {
       "id": "M-19",
@@ -416,7 +416,7 @@
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 0.76
     },
     {
       "id": "M-20",
@@ -429,7 +429,7 @@
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 1.37
     },
     {
       "id": "M-21",
@@ -442,7 +442,7 @@
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 0.76
     },
     {
       "id": "M-22",
@@ -455,7 +455,7 @@
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 0.7
     }
   ]
 }

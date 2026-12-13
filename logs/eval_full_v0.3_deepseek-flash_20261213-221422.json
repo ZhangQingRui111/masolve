@@ -1,14 +1,14 @@
 {
-  "mode": "oracle",
-  "tag": "v0.1",
-  "model": "none(oracle)",
+  "mode": "full",
+  "tag": "v0.3",
+  "model": "deepseek-flash",
   "prompt_version": "v0.1",
-  "timestamp": "2026-12-10 00:12:23",
+  "timestamp": "2026-12-13 22:14:22",
   "summary": {
     "n": 32,
     "correct": 32,
     "accuracy": 1.0,
-    "n_textbook_truth": 0,
+    "n_textbook_truth": 32,
     "by_type": {
       "axial_deformation": 1.0,
       "axial_stress": 1.0,
@@ -38,7 +38,7 @@
       "执行失败": 0,
       "题型判错": 0
     },
-    "avg_elapsed_s": 0.0
+    "avg_elapsed_s": 0.95
   },
   "items": [
     {
@@ -48,11 +48,11 @@
       "unit_ok": true,
       "got": 173.20508075688772,
       "want": 173.20508075688772,
-      "want_source": "computed",
+      "want_source": "textbook",
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 2.05
     },
     {
       "id": "S-02",
@@ -61,11 +61,11 @@
       "unit_ok": true,
       "got": 250.00000000000003,
       "want": 250.0,
-      "want_source": "computed",
+      "want_source": "textbook",
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 0.73
     },
     {
       "id": "S-03",
@@ -74,11 +74,11 @@
       "unit_ok": true,
       "got": 99.99999999999999,
       "want": 100.0,
-      "want_source": "computed",
+      "want_source": "textbook",
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 0.96
     },
     {
       "id": "S-04",
@@ -87,11 +87,11 @@
       "unit_ok": true,
       "got": 70.71067811865476,
       "want": 70.71067811865476,
-      "want_source": "computed",
+      "want_source": "textbook",
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 0.8
     },
     {
       "id": "S-05",
@@ -100,11 +100,11 @@
       "unit_ok": true,
       "got": 10.0,
       "want": 10.0,
-      "want_source": "computed",
+      "want_source": "textbook",
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 1.17
     },
     {
       "id": "S-06",
@@ -113,11 +113,11 @@
       "unit_ok": true,
       "got": 4.0,
       "want": 4.0,
-      "want_source": "computed",
+      "want_source": "textbook",
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 0.81
     },
     {
       "id": "S-07",
@@ -126,11 +126,11 @@
       "unit_ok": true,
       "got": 7.071067811865475,
       "want": 7.071067811865475,
-      "want_source": "computed",
+      "want_source": "textbook",
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 0.75
     },
     {
       "id": "S-08",
@@ -139,11 +139,11 @@
       "unit_ok": true,
       "got": 20.000000000000004,
       "want": 20.0,
-      "want_source": "computed",
+      "want_source": "textbook",
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 0.73
     },
     {
       "id": "S-09",
@@ -152,11 +152,11 @@
       "unit_ok": true,
       "got": 150.0,
       "want": 150.0,
-      "want_source": "computed",
+      "want_source": "textbook",
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 0.91
     },
     {
       "id": "S-10",
@@ -165,11 +165,11 @@
       "unit_ok": true,
       "got": 207.84609690826528,
       "want": 207.84609690826528,
-      "want_source": "computed",
+      "want_source": "textbook",
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 1.38
     },
     {
       "id": "M-01",
@@ -178,11 +178,11 @@
       "unit_ok": true,
       "got": 159.15494309189535,
       "want": 159.15494309189535,
-      "want_source": "computed",
+      "want_source": "textbook",
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 0.86
     },
     {
       "id": "M-02",
@@ -191,11 +191,11 @@
       "unit_ok": true,
       "got": 254.64790894703253,
       "want": 254.64790894703253,
-      "want_source": "computed",
+      "want_source": "textbook",
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 0.91
     },
     {
       "id": "M-03",
@@ -204,11 +204,11 @@
       "unit_ok": true,
       "got": 1.5,
       "want": 1.5,
-      "want_source": "computed",
+      "want_source": "textbook",
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 0.76
     },
     {
       "id": "M-04",
@@ -217,11 +217,11 @@
       "unit_ok": true,
       "got": 0.42857142857142855,
       "want": 0.42857142857142855,
-      "want_source": "computed",
+      "want_source": "textbook",
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 0.75
     },
     {
       "id": "M-05",
@@ -230,11 +230,11 @@
       "unit_ok": true,
       "got": 88.41941282883074,
       "want": 88.41941282883074,
-      "want_source": "computed",
+      "want_source": "textbook",
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 0.82
     },
     {
       "id": "M-06",
@@ -243,11 +243,11 @@
       "unit_ok": true,
       "got": 49.735919716217296,
       "want": 49.735919716217296,
-      "want_source": "computed",
+      "want_source": "textbook",
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 0.7
     },
     {
       "id": "M-07",
@@ -256,11 +256,11 @@
       "unit_ok": true,
       "got": 40.74366543152521,
       "want": 40.74366543152521,
-      "want_source": "computed",
+      "want_source": "textbook",
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 1.14
     },
     {
       "id": "M-08",
@@ -269,11 +269,11 @@
       "unit_ok": true,
       "got": 39.78873577297384,
       "want": 39.78873577297384,
-      "want_source": "computed",
+      "want_source": "textbook",
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 0.72
     },
     {
       "id": "M-09",
@@ -282,11 +282,11 @@
       "unit_ok": true,
       "got": 1.1672200355597313,
       "want": 1.1672200355597313,
-      "want_source": "computed",
+      "want_source": "textbook",
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 0.77
     },
     {
       "id": "M-10",
@@ -295,11 +295,11 @@
       "unit_ok": true,
       "got": 2.1372437174555623,
       "want": 2.1372437174555623,
-      "want_source": "computed",
+      "want_source": "textbook",
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 0.7
     },
     {
       "id": "M-11",
@@ -308,11 +308,11 @@
       "unit_ok": true,
       "got": 266666666.66666666,
       "want": 266666666.7,
-      "want_source": "computed",
+      "want_source": "textbook",
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 0.82
     },
     {
       "id": "M-12",
@@ -321,11 +321,11 @@
       "unit_ok": true,
       "got": 112500000.0,
       "want": 112500000.0,
-      "want_source": "computed",
+      "want_source": "textbook",
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 1.16
     },
     {
       "id": "M-13",
@@ -334,11 +334,11 @@
       "unit_ok": true,
       "got": 9.0,
       "want": 9.0,
-      "want_source": "computed",
+      "want_source": "textbook",
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 0.75
     },
     {
       "id": "M-14",
@@ -347,11 +347,11 @@
       "unit_ok": true,
       "got": 21.97265625,
       "want": 21.97265625,
-      "want_source": "computed",
+      "want_source": "textbook",
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 1.15
     },
     {
       "id": "M-15",
@@ -360,11 +360,11 @@
       "unit_ok": true,
       "got": 2.0,
       "want": 2.0,
-      "want_source": "computed",
+      "want_source": "textbook",
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 0.96
     },
     {
       "id": "M-16",
@@ -373,11 +373,11 @@
       "unit_ok": true,
       "got": 16.0,
       "want": 16.0,
-      "want_source": "computed",
+      "want_source": "textbook",
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 1.2
     },
     {
       "id": "M-17",
@@ -386,11 +386,11 @@
       "unit_ok": true,
       "got": 120.71067811865476,
       "want": 120.71067811865476,
-      "want_source": "computed",
+      "want_source": "textbook",
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 1.21
     },
     {
       "id": "M-18",
@@ -399,11 +399,11 @@
       "unit_ok": true,
       "got": 100.0,
       "want": 100.0,
-      "want_source": "computed",
+      "want_source": "textbook",
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 1.0
     },
     {
       "id": "M-19",
@@ -412,11 +412,11 @@
       "unit_ok": true,
       "got": 16.552114081557114,
       "want": 16.552114081557114,
-      "want_source": "computed",
+      "want_source": "textbook",
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 1.03
     },
     {
       "id": "M-20",
@@ -425,11 +425,11 @@
       "unit_ok": true,
       "got": 14.14710605261292,
       "want": 14.14710605261292,
-      "want_source": "computed",
+      "want_source": "textbook",
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 0.9
     },
     {
       "id": "M-21",
@@ -438,11 +438,11 @@
       "unit_ok": true,
       "got": 62.01255336059963,
       "want": 62.01255336059963,
-      "want_source": "computed",
+      "want_source": "textbook",
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 1.05
     },
     {
       "id": "M-22",
@@ -451,11 +451,11 @@
       "unit_ok": true,
       "got": 15.503138340149908,
       "want": 15.503138340149908,
-      "want_source": "computed",
+      "want_source": "textbook",
       "rel_err": 0.0,
       "correct": true,
       "note": "",
-      "elapsed_s": 0.0
+      "elapsed_s": 0.77
     }
   ]
 }

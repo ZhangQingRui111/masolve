@@ -30,14 +30,20 @@ plt.rcParams["axes.unicode_minus"] = False
 
 
 def load_latest_by_tag(mode: str = "full") -> dict:
-    """同一 tag 多次跑，取最新一次；不同模型分开算。"""
+    """同一 tag 多次跑，取最新一次；不同模型分开算。
+
+    排除以 ablate 开头的 tag：消融实验不是迭代版本，混进曲线会把趋势扯乱。
+    """
     latest = {}
     for f in sorted(LOGS.glob(f"eval_{mode}_*.json")):
         try:
             d = json.loads(f.read_text(encoding="utf-8"))
         except Exception:
             continue
-        key = (d.get("tag"), d.get("model"))
+        tag = d.get("tag") or ""
+        if tag.startswith("ablate") or tag.startswith("smoke") or tag == "dev":
+            continue
+        key = (tag, d.get("model"))
         if key not in latest or d["timestamp"] > latest[key]["timestamp"]:
             latest[key] = d
     return latest
@@ -74,6 +80,20 @@ def plot_curve(latest: dict) -> None:
     ax.set_ylabel("评测通过率 (%)")
     ax.set_ylim(0, 105)
     ax.grid(alpha=0.3, linestyle="--")
+
+    # 基线（单 prompt，不拆链）以水平虚线作参照，它不属于迭代版本
+    for f in sorted(LOGS.glob("eval_baseline_*.json")):
+        try:
+            b = json.loads(f.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        acc = b["summary"]["accuracy"] * 100
+        ax.axhline(acc, color="#d62728", linestyle="--", linewidth=1.4,
+                   label=f"单 prompt 基线 {acc:.1f}%")
+        ax.annotate(f"基线 {acc:.1f}%", (0, acc), textcoords="offset points",
+                    xytext=(2, -12), fontsize=8, color="#d62728")
+        break
+
     ax.set_title("MaSolve 迭代曲线：同一评测集下的通过率")
     ax.legend(fontsize=8)
     fig.tight_layout()
